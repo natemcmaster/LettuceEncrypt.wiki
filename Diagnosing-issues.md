@@ -19,3 +19,5 @@ Then, look in your log output for statements coming from "LettuceEncrypt.*" logg
 info: LettuceEncrypt.Internal.AcmeCertificateLoader[0]
       Using existing account for mailto:it-admin@example.com
 ```
+
+When sharing this in a GitHub issue, consider attaching the log as a .txt file or using https://gist.github.com as logs can be long and hard to view in an issue thread.
