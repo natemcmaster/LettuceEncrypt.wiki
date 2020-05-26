@@ -14,7 +14,7 @@ I recommend also reading [Microsoft's official documentation on hosting and depl
 
 ### ASP.NET Core with Kestrel
 
-:white_check_mark: supported
+✅ supported
 
 ![Diagram of Kestrel on the edge with Kestrel](https://i.imgur.com/vhQTgUe.png)
 
@@ -33,7 +33,7 @@ Azure App Service uses this for ASP.NET Core 2.2 and newer, which is why this li
 
 ### ASP.NET Core with Kestrel Behind a TCP Load Balancer (aka SSL pass-thru)
 
-:white_check_mark: supported
+✅ supported
 
 ![Diagram of TCP Load Balancer](https://i.imgur.com/txqLTv5.png)
 
