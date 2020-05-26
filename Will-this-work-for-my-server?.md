@@ -1,9 +1,9 @@
-That depends on [which kind of web server you are using](#web-server-scenarios). This library only works with
+That depends on which kind of web server you are using and how it is configured. This library only works with
 [Kestrel](https://docs.microsoft.com/aspnet/core/fundamentals/servers/kestrel), which is the default server
 configuration for ASP.NET Core projects. Other servers, such as IIS and HTTP.sys, are not supported.
 Furthermore, this only works when Kestrel is the edge server.
 
-Not sure? [Read "Web Server Scenarios" below for more details.](#web-server-scenarios)
+Not sure which of these is use? Read "Web Server Scenarios" below for more details.
 
 Using :cloud: Azure App Services (aka WebApps)? This library isn't for you, but you can still get free HTTPS certificates.
 See ["Securing An Azure App Service with Let's Encrypt"](https://www.hanselman.com/blog/SecuringAnAzureAppServiceWebsiteUnderSSLInMinutesWithLetsEncrypt.aspx) by Scott Hanselman for more details.
