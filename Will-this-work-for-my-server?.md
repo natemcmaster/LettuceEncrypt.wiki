@@ -8,9 +8,11 @@ Not sure which of these is use? Read "Web Server Scenarios" below for more detai
 Using :cloud: Azure App Services (aka WebApps)? This library isn't for you, but you can still get free HTTPS certificates.
 See ["Securing An Azure App Service with Let's Encrypt"](https://www.hanselman.com/blog/SecuringAnAzureAppServiceWebsiteUnderSSLInMinutesWithLetsEncrypt.aspx) by Scott Hanselman for more details.
 
-## Web Server Scenarios
+# Web Server Scenarios
 
 I recommend also reading [Microsoft's official documentation on hosting and deploying ASP.NET Core](https://docs.microsoft.com/aspnet/core/host-and-deploy/).
+
+## Supported
 
 ### ASP.NET Core with Kestrel
 
@@ -19,6 +21,16 @@ I recommend also reading [Microsoft's official documentation on hosting and depl
 ![Diagram of Kestrel on the edge with Kestrel](https://i.imgur.com/vhQTgUe.png)
 
 In this scenario, ASP.NET Core is hosted by the Kestrel server (the default, in-process HTTP server) and that web server exposes its ports directly to the internet. This library will configure Kestrel with an auto-generated certificate.
+
+
+### ASP.NET Core with Kestrel Behind a TCP Load Balancer (aka SSL pass-thru)
+
+✅ supported
+
+![Diagram of TCP Load Balancer](https://i.imgur.com/txqLTv5.png)
+
+In this scenario, ASP.NET Core is hosted by the Kestrel server (the default, in-process HTTP server) and that web server exposes its ports directly to a local network. A TCP load balancer such as nginx forwards traffic without decrypting it to the host running Kestrel. This library will configure Kestrel with an auto-generated certificate.
+## Not Supported
 
 ### ASP.NET Core with IIS
 
@@ -29,15 +41,6 @@ In this scenario, ASP.NET Core is hosted by the Kestrel server (the default, in-
 In this scenario, ASP.NET Core is hosted by IIS and that web server exposes its ports directly to the internet. IIS does not support dynamically configuring HTTPS certificates, so this library cannot support this scenario, but you can still configure cert automation using a different tool. See ["Using Let's Encrypt with IIS On Windows"](https://weblog.west-wind.com/posts/2016/feb/22/using-lets-encrypt-with-iis-on-windows) for details.
 
 Azure App Service uses this for ASP.NET Core 2.2 and newer, which is why this library cannot support that scenario.. Older versions of ASP.NET Core on Azure App Service run with IIS as the reverse proxy (see below), which is also an unsupported scenario.
-
-
-### ASP.NET Core with Kestrel Behind a TCP Load Balancer (aka SSL pass-thru)
-
-✅ supported
-
-![Diagram of TCP Load Balancer](https://i.imgur.com/txqLTv5.png)
-
-In this scenario, ASP.NET Core is hosted by the Kestrel server (the default, in-process HTTP server) and that web server exposes its ports directly to a local network. A TCP load balancer such as nginx forwards traffic without decrypting it to the host running Kestrel. This library will configure Kestrel with an auto-generated certificate.
 
 ### ASP.NET Core with Kestrel Behind a Reverse Proxy
 
