@@ -3,14 +3,13 @@ That depends on which kind of web server you are using and how it is configured.
 configuration for ASP.NET Core projects. Other servers, such as IIS and HTTP.sys, are not supported.
 Furthermore, this only works when Kestrel is the edge server.
 
-Not sure which of these is use? Read "Web Server Scenarios" below for more details.
+Not sure which of these is use? Read "Web Server Scenarios" below for more details. I recommend also reading [Microsoft's official documentation on hosting and deploying ASP.NET Core](https://docs.microsoft.com/aspnet/core/host-and-deploy/) to learn more about various servers you can use with ASP.NET Core.
+
 
 Using :cloud: Azure App Services (aka WebApps)? This library isn't for you, but you can still get free HTTPS certificates.
 See ["Securing An Azure App Service with Let's Encrypt"](https://www.hanselman.com/blog/SecuringAnAzureAppServiceWebsiteUnderSSLInMinutesWithLetsEncrypt.aspx) by Scott Hanselman for more details.
 
 # Web Server Scenarios
-
-I recommend also reading [Microsoft's official documentation on hosting and deploying ASP.NET Core](https://docs.microsoft.com/aspnet/core/host-and-deploy/).
 
 ## Supported
 
